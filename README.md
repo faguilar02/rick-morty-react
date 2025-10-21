@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# Rick and Morty App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta es una aplicación construida con **React** y **TypeScript** que permite explorar personajes de la serie **Rick and Morty**. La aplicación ofrece funcionalidades como la paginación, la búsqueda de personajes y un listado de personajes con detalles básicos.
 
-Currently, two official plugins are available:
+## 🌐 Vista en vivo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Puedes probar la aplicación en vivo aquí: [https://richiymorty.netlify.app/](https://richiymorty.netlify.app/)
 
-## React Compiler
+## 🛠️ Tecnologías usadas
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **React**: Biblioteca de JavaScript para construir interfaces de usuario.
+- **TypeScript**: Superset de JavaScript que añade tipado estático a las aplicaciones.
+- **useState**: Hook para manejar el estado dentro de los componentes funcionales.
+- **useEffect**: Hook que permite ejecutar efectos secundarios, como obtener datos desde una API.
+- **useRef**: Hook para persistir valores entre renderizados y acceder a elementos del DOM.
 
-## Expanding the ESLint configuration
+## 🔍 Funcionalidades
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Listado de Personajes**: Muestra un listado de personajes de la serie **Rick and Morty**.
+2. **Búsqueda de Personajes**: Permite filtrar personajes por nombre usando una barra de búsqueda.
+3. **Paginación**: Los personajes se cargan en bloques paginados para optimizar el rendimiento y la visualización.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧱 Estructura del Proyecto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Componentes Principales
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **`App.tsx`**: Componente principal de la aplicación.
+- **`Header.tsx`**: Componente de cabecera con el título y la barra de búsqueda.
+- **`CharacterList.tsx`**: Componente para mostrar el listado de personajes.
+- **`Pagination.tsx`**: Componente para la paginación.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Hooks Utilizados
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **useState**:
+  - Para almacenar el estado de los personajes cargados, la búsqueda y la página actual.
+  
+  ```tsx
+  const [characters, setCharacters] = useState<Character[]>([]);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [page, setPage] = useState<number>(1);
