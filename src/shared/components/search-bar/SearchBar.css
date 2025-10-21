@@ -1,0 +1,32 @@
+.search-input {
+  width: 20rem;               /* 320px */
+  height: 3.0rem;             /* 56px */
+  background: #ffffff;
+  color: #000000;
+  font-size: 1rem;            /* 16px */
+  font-weight: 600;
+
+  padding: 1.25rem;           /* 20px */
+
+  border-radius: 0.75rem;     /* 12px */
+
+  outline: none;
+}
+
+.search-input::placeholder {
+  font-size: 1rem;            /* 16px */
+  color: #9ca3af;             /* gray-400 */
+}
+
+/* hover:ring-4 hover:ring-gray-400 */
+.search-input:hover {
+  box-shadow:  0 0 0 4px #9ca3af;  /* gray-400 */
+}
+
+/* focus:ring-4 focus:ring-green-500 */
+.search-input:focus {
+  box-shadow: 0 0 0 4px #22c55e;  /* green-500 */
+}
+
+
+
